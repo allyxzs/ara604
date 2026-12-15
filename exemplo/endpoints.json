@@ -1,0 +1,44 @@
+[
+  {
+    "id": "pedidos",
+    "nome": "Pedidos da loja",
+    "evento": "order.created",
+    "destinos": [
+      "estoque",
+      "financeiro"
+    ],
+    "ativo": true,
+    "regras": [
+      {
+        "campo": "status",
+        "operador": "equals",
+        "valor": "pago"
+      }
+    ]
+  },
+  {
+    "id": "pagamentos",
+    "nome": "Pagamentos",
+    "evento": "payment.*",
+    "destinos": [
+      "financeiro"
+    ],
+    "ativo": true
+  },
+  {
+    "id": "alertas",
+    "nome": "Alertas do servidor",
+    "evento": "alert.*",
+    "destinos": [
+      "suporte"
+    ],
+    "ativo": true,
+    "regras": [
+      {
+        "campo": "nivel",
+        "operador": "equals",
+        "valor": "critico"
+      }
+    ]
+  }
+]
